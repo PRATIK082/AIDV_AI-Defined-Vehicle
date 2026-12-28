@@ -115,8 +115,10 @@ Select applicable editions and scope with responsible engineering and compliance
 
 - ISO 26262 — Road vehicles functional safety.
 - ISO 21448 — Safety of the intended functionality (SOTIF).
+- ISO/PAS 8800:2024 — Road vehicles: Safety and artificial intelligence, addressing risks from AI elements used in safety-related E/E systems.
 - ISO/SAE 21434 — Road vehicles cybersecurity engineering.
 - ISO 24089 — Road vehicles software update engineering.
+- UN Regulations 155 and 156 — vehicle cybersecurity and software-update management in applicable markets and vehicle categories.
 - ISO 14229 — Unified diagnostic services.
 - ISO 13400 — Diagnostic communication over Internet Protocol.
 - UNECE regulations and national/regional rules applicable to the vehicle market.

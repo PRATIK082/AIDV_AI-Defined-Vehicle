@@ -128,7 +128,17 @@ VehicleNeed → UseCase → Function → DataContract → Dataset → ModelVersi
 
 Each relationship should be reviewable. Do not claim end-to-end traceability until the linked records and validation tools exist.
 
-## 10. Design review checklist
+## 10. Expanded architecture views
+
+The following documents elaborate the system-level design:
+- [Vehicle intelligence architecture](vehicle-intelligence-architecture.md)
+- [Decision orchestration and multi-model decisions](decision-orchestration.md)
+- [Human–vehicle collaboration](human-vehicle-collaboration.md)
+- [Industry evolution and technology value](industry-evolution-and-value.md)
+- [Use-case engineering method](use-case-engineering.md)
+- [Verification and evidence architecture](verification-and-evidence.md)
+
+## 11. Design review checklist
 
 - Is the workload local, zonal, domain, central or cloud, and why?
 - What context is needed, and who is allowed to access it?

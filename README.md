@@ -148,6 +148,62 @@ Passing a model-format checker is not proof of accuracy, safety, target-runtime 
 
 These examples are architectural study areas, not a claim that implementations are present in this repository.
 
+## System-level AIDV blueprint
+
+AIDV connects people, vehicle domains, data, specialist intelligence, bounded agents and trusted physical action. It is not a design in which an LLM directly drives actuators.
+
+<p align="center">
+  <img src="assets/aidv-system-architecture.svg" alt="AIDV system-level architecture" width="100%">
+</p>
+
+### How vehicle decisions work
+
+Multiple models can provide scene understanding, state estimates, prediction and domain expertise. The orchestrator checks their provenance and validity, reconciles disagreement and creates candidate recommendations. A separate authority gateway applies identity, permission, operating-domain, vehicle-state and safety constraints before any approved vehicle service is called.
+
+<p align="center">
+  <img src="assets/aidv-decision-engine.svg" alt="AIDV multi-model decision and trusted authority flow" width="100%">
+</p>
+
+The decision outcomes are explicit: allow, limit, advise, confirm, defer, reject or fallback. Confidence is not permission. No model can grant itself physical control authority.
+
+### Compute is distributed by need
+
+<p align="center">
+  <img src="assets/aidv-compute-topology.svg" alt="AIDV edge, zonal, domain and central compute topology" width="100%">
+</p>
+
+Local sensing and real-time actuation remain close to the vehicle functions. Zonal and domain nodes host appropriate edge intelligence. Central compute provides shared context and resource-intensive orchestration. Cloud services support fleet analytics and governed model operations, not immediate safe control.
+
+### Human–vehicle collaboration
+
+<p align="center">
+  <img src="assets/aidv-human-collaboration.svg" alt="Human and AIDV role, intent, consent and override architecture" width="100%">
+</p>
+
+Drivers, passengers, fleet operators and technicians have different roles and permissions. The system must distinguish preference, consent, confirmation, override and driving handover. See [Human–Vehicle Collaboration](docs/human-vehicle-collaboration.md).
+
+### Past, present and future technology direction
+
+<p align="center">
+  <img src="assets/aidv-evolution-and-value.svg" alt="Automotive evolution from distributed ECU to SDV and AIDV" width="100%">
+</p>
+
+The industry outlook is documented in [Industry Evolution, Technology Outlook and Value Model](docs/industry-evolution-and-value.md). It separates historical architecture changes, evidence from the current market, plausible future scenarios and programme-specific economic metrics.
+
+### Technology value must be measured
+
+<p align="center">
+  <img src="assets/aidv-value-framework.svg" alt="AIDV technology, outcome, lifecycle cost and evidence value framework" width="100%">
+</p>
+
+AIDV evaluates technology based on measurable user and operational outcomes, total lifecycle cost, compute/energy impact, safety/security risk and evidence—not marketing labels or model accuracy alone.
+
+### Use-case catalogue and scenarios
+
+The initial [machine-readable catalogue](use-cases/catalogue.yaml) contains 24 proposed use cases across ADAS, chassis, battery/HV, energy, propulsion, vehicle health, service, cockpit, human factors, cybersecurity, lifecycle, fleet and connected mobility. Detailed reference scenarios are available in [scenarios/](scenarios/README.md). These are architecture seeds, not implemented product features.
+
+Start with [Use-Case Engineering](docs/use-case-engineering.md), then select an evidence-bounded vertical slice from the [engineering roadmap](docs/roadmap.md).
+
 ## Safety, security and trust principles
 
 - **Authority separation:** AI intent is not actuator authority.
@@ -162,35 +218,36 @@ These examples are architectural study areas, not a claim that implementations a
 
 AIDV is not a safety certification or compliance claim. Applicable standards, regulations, assurance methods and safety goals must be selected and assessed for each programme and market.
 
-## Repository roadmap
+## Repository structure and roadmap
 
-This repository starts as a documented architecture and research foundation. The intended structure is:
+```text
+AIDV_AI-Defined-Vehicle/
+├── assets/          # Original, editable SVG architecture diagrams
+├── architecture/    # Architecture navigation and deployment views
+├── agents/          # Bounded agent and capability design
+├── data/            # Vehicle data, context and governance
+├── docs/            # System architecture, decisions, safety, lifecycle, industry and roadmap
+├── interfaces/      # JSON Schemas for typed context and decision requests
+├── models/          # Model portfolio, model cards and deployment profiles
+├── runtime/         # Edge inference, accelerators and runtime profiles
+├── scenarios/       # Human-readable reference scenarios and failure paths
+├── use-cases/       # Machine-readable catalogue and use-case engineering
+└── verification/    # Verification strategy, tests and evidence
+```
 
-| Area | Planned contents |
+| Area | Purpose |
 |---|---|
-| `architecture/` | Reference architecture, placement, trust boundaries and vehicle integration |
-| `protocols/` | Network, middleware, diagnostics, V2X and cloud protocol profiles |
-| `models/` | Model cards, interface schemas, model metadata and deployment profiles |
-| `runtime/` | Edge runtime, accelerator abstraction, scheduling, profiling and portability |
-| `agents/` | Agent patterns, capability contracts, tool permissions and orchestration |
-| `data/` | Data contracts, provenance, privacy, dataset governance and feature pipelines |
-| `safety-security/` | Trust boundary, threat analysis, safety supervision and degraded modes |
-| `lifecycle/` | Training, evaluation, packaging, release, OTA, monitoring and rollback |
-| `use-cases/` | Predictive maintenance, energy, cabin, ADAS and vehicle intelligence scenarios |
-| `assets/` | Source-controlled SVG architecture and lifecycle diagrams |
-| `docs/` | Engineering methods, glossary, research references and contribution guidance |
-
-### Planned capabilities
-
-- Model and AI workload catalogue linked to vehicle domains and functions.
-- Standard model cards and target deployment profiles.
-- Protocol-to-use-case reference maps and data contract templates.
-- Model validation and target-hardware profiling workflows.
-- Agent capability registry and policy-controlled vehicle service access.
-- Traceability from vehicle need → dataset → model → runtime → vehicle service → verification evidence.
-- Reproducible build, packaging, model signing and rollback patterns.
-
-Items above are roadmap objectives. They are not implemented software capabilities unless corresponding source code, tests and evidence are present.
+| `docs/vehicle-intelligence-architecture.md` | Full system-level architecture, planes, domains and deployment |
+| `docs/decision-orchestration.md` | Multi-model decision flow, arbitration, authority and pseudocode |
+| `docs/human-vehicle-collaboration.md` | Roles, permissions, consent, override and handover |
+| `docs/industry-evolution-and-value.md` | Past/current/future outlook, technology trade-offs and value model |
+| `docs/use-case-engineering.md` | Standard use-case structure and prioritisation |
+| `docs/verification-and-evidence.md` | Test layers, fault injection and release evidence |
+| `docs/roadmap.md` | Phased implementation and exit criteria |
+| `use-cases/catalogue.yaml` | Initial 24-use-case catalogue |
+| `interfaces/` | Versioned machine-readable context and decision contracts |
+| `scenarios/` | Example end-to-end behaviour and failure scenarios |
+| `assets/` | Architecture and lifecycle diagrams as source-controlled SVGs |
 
 ## How to contribute
 
@@ -205,7 +262,7 @@ Items above are roadmap objectives. They are not implemented software capabiliti
 
 ## Project status
 
-**Status: foundational architecture and research documentation.** The repository currently establishes AIDV terminology, the reference architecture, protocol taxonomy, model lifecycle and trust principles. Runtime code, model implementations, integration adapters, hardware benchmarks and validation evidence are future work unless explicitly added.
+**Status: expanded architecture and research foundation.** The repository now includes a system-level reference architecture, decision-engine design, human collaboration model, 24 proposed use cases, four example scenarios, typed JSON Schemas, industry/value research, phased roadmap and original SVG diagrams. Runtime code, trained model implementations, production integration adapters, hardware benchmarks and vehicle validation evidence are still future work unless explicitly added.
 
 ## References and further reading
 
@@ -218,6 +275,12 @@ The following public sources informed the initial architecture framing. Always c
 - [ITU-T X.1381 — Security guidelines for Ethernet-based in-vehicle networks](https://www.itu.int/rec/T-REC-X.1381)
 - [ONNX — Get started and model interoperability](https://onnx.ai/get-started)
 - [OpenSDV — Open Software-Defined Vehicle](https://github.com/PRATIK082/OpenSDV)
+- [IEA — Vehicle software and software-defined vehicles, Global EV Outlook 2026 (20 May 2026)](https://www.iea.org/reports/vehicle-software-and-software-defined-vehicles)
+- [De Vincenzi, Bodei and Matteucci — When AI takes the wheel: AI-defined vehicles principles and pitfalls (Frontiers, 2 March 2026)](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1770121/full)
+- [McKinsey — The automotive software and electronics market through 2035 (6 January 2026)](https://www.mckinsey.com/features/mckinsey-center-for-future-mobility/our-insights/mapping-the-automotive-software-and-electronics-landscape)
+- [ISO/PAS 8800:2024 — Road vehicles: Safety and artificial intelligence](https://www.iso.org/standard/83303.html)
+- [UK Vehicle Certification Agency — Cybersecurity and software updating (updated 22 May 2026)](https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/)
+
 
 ---
 

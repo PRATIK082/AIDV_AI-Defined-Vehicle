@@ -1,0 +1,293 @@
+catalogue:
+  schema_version: "1.0"
+  status: "architecture-seed"
+  note: "Proposed use cases only. No item implies implementation, approval for physical actuation, or production validation."
+  use_cases:
+    - id: AIDV-UC-001
+      title: Multi-sensor road-scene understanding
+      domain: adas
+      goal: "Build a time-aligned representation of road users, lanes, signs and obstacles."
+      inputs: [camera, radar, lidar, imu, vehicle_speed, calibration]
+      ai_capabilities: [computer_vision, sensor_fusion, object_tracking]
+      output: "Scene hypotheses with provenance and uncertainty."
+      authority: safety_related_assistance
+      placement: [domain_compute, central_hpc]
+      human_role: driver_informed
+      fallback: "Use the validated baseline perception path; raise degraded status when required."
+      verification: [scenario_coverage, sensor_fault_injection, latency, false_negative_analysis]
+    - id: AIDV-UC-002
+      title: Driver risk and situation awareness
+      domain: adas
+      goal: "Estimate relevant hazards and present timely assistance."
+      inputs: [scene_context, vehicle_motion, road_context, driver_monitoring]
+      ai_capabilities: [risk_prediction, time_series, multimodal_fusion]
+      output: "Risk state and bounded assistance recommendation."
+      authority: safety_related_assistance
+      placement: [domain_compute, central_hpc]
+      human_role: driver_alerted
+      fallback: "Retain validated ADAS behaviour and defined alert policy."
+      verification: [hazard_scenarios, false_alert_burden, human_factors, fault_injection]
+    - id: AIDV-UC-003
+      title: Parking and low-speed manoeuvre support
+      domain: adas
+      goal: "Interpret near-field surroundings and support parking tasks."
+      inputs: [surround_cameras, ultrasonic, radar, wheel_speed, steering_angle]
+      ai_capabilities: [perception, occupancy_estimation, trajectory_prediction]
+      output: "Free-space and manoeuvre proposal."
+      authority: safety_related_assistance
+      placement: [domain_compute]
+      human_role: driver_supervised
+      fallback: "Stop the assisted manoeuvre and notify the driver."
+      verification: [pedestrian_scenarios, occlusion, sensor_degradation, stop_response]
+    - id: AIDV-UC-004
+      title: Road-surface and friction estimation
+      domain: chassis
+      goal: "Estimate changing road conditions from vehicle and environment evidence."
+      inputs: [wheel_speeds, imu, suspension, brake_events, camera, weather_context]
+      ai_capabilities: [sensor_fusion, state_estimation, classification]
+      output: "Road-condition hypothesis with uncertainty."
+      authority: advisory_to_validated_chassis_function
+      placement: [zonal, domain_compute]
+      human_role: driver_informed
+      fallback: "Existing chassis control remains authoritative."
+      verification: [surface_matrix, friction_reference, sensor_disagreement, regression]
+    - id: AIDV-UC-005
+      title: Tyre and brake health prediction
+      domain: chassis
+      goal: "Detect degradation trends and recommend inspection before failure."
+      inputs: [wheel_speed, tpms, brake_temperature, service_history, mileage]
+      ai_capabilities: [time_series, anomaly_detection, remaining_useful_life]
+      output: "Health estimate and service advisory."
+      authority: advisory
+      placement: [zonal, central_hpc, cloud]
+      human_role: driver_or_technician_decides
+      fallback: "Conventional warnings and inspection schedule remain."
+      verification: [fleet_dataset_quality, calibration, false_alerts, lead_time]
+    - id: AIDV-UC-006
+      title: Battery state and degradation estimation
+      domain: battery_hv
+      goal: "Estimate battery state of health and degradation trends."
+      inputs: [cell_voltage, cell_temperature, current, soc, soh_baseline, charge_history]
+      ai_capabilities: [time_series, regression, anomaly_detection]
+      output: "State estimate, confidence and maintenance/usage advisory."
+      authority: advisory
+      placement: [zonal, domain_compute, central_hpc]
+      human_role: driver_and_service_informed
+      fallback: "BMS estimates and protection remain authoritative."
+      verification: [temperature_soc_matrix, ageing_profiles, target_runtime, calibration]
+    - id: AIDV-UC-007
+      title: Predictive battery thermal management
+      domain: battery_hv
+      goal: "Forecast thermal demand and recommend preconditioning within BMS limits."
+      inputs: [cell_temperatures, ambient, route, charging_plan, thermal_system_state]
+      ai_capabilities: [prediction, optimisation]
+      output: "Bounded thermal/energy recommendation."
+      authority: bounded_service_request
+      placement: [domain_compute, central_hpc]
+      human_role: driver_informed_or_confirmed
+      fallback: "BMS and thermal controller retain limits and local control."
+      verification: [thermal_limits, energy_cost, cold_hot_scenarios, fault_injection]
+    - id: AIDV-UC-008
+      title: Predictive range and charging planner
+      domain: energy
+      goal: "Estimate trip energy and recommend charging options."
+      inputs: [battery_state, route, grade, traffic, weather, payload, driver_preferences]
+      ai_capabilities: [time_series, optimisation, retrieval]
+      output: "Range distribution and charging recommendations."
+      authority: advisory
+      placement: [central_hpc, mobile, cloud_optional]
+      human_role: driver_selects
+      fallback: "Use conservative range estimation and local navigation."
+      verification: [route_replay, weather_coverage, range_error, offline_mode]
+    - id: AIDV-UC-009
+      title: Energy-aware route and thermal coordination
+      domain: energy
+      goal: "Coordinate route, cabin comfort, battery conditioning and charge planning."
+      inputs: [route_intent, battery_state, ambient, cabin_target, traffic, charging_availability]
+      ai_capabilities: [multi_objective_optimisation, prediction, orchestration]
+      output: "Ranked plans and bounded preconditioning request."
+      authority: advisory_plus_bounded_comfort_service
+      placement: [central_hpc]
+      human_role: driver_confirms_plan
+      fallback: "Keep basic navigation and BMS strategies."
+      verification: [energy_comfort_tradeoff, driver_override, disconnected_backend]
+    - id: AIDV-UC-010
+      title: Propulsion efficiency advisory
+      domain: propulsion
+      goal: "Identify operating patterns and recommend efficient driving/vehicle settings."
+      inputs: [vehicle_speed, torque_demand, power, grade, thermal_state, route]
+      ai_capabilities: [optimisation, time_series, explanation]
+      output: "Efficiency recommendation; no direct torque command."
+      authority: advisory
+      placement: [domain_compute, central_hpc]
+      human_role: driver_decides
+      fallback: "Production powertrain controller remains unchanged."
+      verification: [drive_cycles, energy_delta, drivability, distraction]
+    - id: AIDV-UC-011
+      title: Predictive component maintenance
+      domain: vehicle_health
+      goal: "Correlate signals and diagnostic history to predict component issues."
+      inputs: [vehicle_signals, dtcs, event_logs, service_history, environment]
+      ai_capabilities: [anomaly_detection, classification, retrieval]
+      output: "Ranked fault hypotheses and service recommendation."
+      authority: advisory
+      placement: [zonal, domain_compute, central_hpc, cloud]
+      human_role: technician_validates
+      fallback: "Conventional diagnostics and maintenance procedures."
+      verification: [historical_cases, precision_recall, lead_time, technician_review]
+    - id: AIDV-UC-012
+      title: Diagnostic assistant for technician
+      domain: service
+      goal: "Summarise symptoms and recommend the next authorised diagnostic test."
+      inputs: [dtcs, freeze_frames, test_results, repair_manual, vehicle_variant]
+      ai_capabilities: [retrieval, language_model, reasoning]
+      output: "Evidence-linked test suggestion and uncertainty."
+      authority: advisory
+      placement: [service_tool, cloud_or_edge]
+      human_role: technician_approves
+      fallback: "Use official service information and standard diagnostic workflow."
+      verification: [citation_accuracy, variant_correctness, hallucination_tests]
+    - id: AIDV-UC-013
+      title: Context-aware cabin assistant
+      domain: cockpit
+      goal: "Understand user requests and coordinate approved cabin services."
+      inputs: [speech, user_profile, occupancy, climate, media_state, vehicle_mode]
+      ai_capabilities: [speech, language_model, intent_classification, orchestration]
+      output: "Structured intent and bounded service requests."
+      authority: low_risk_convenience
+      placement: [cockpit_domain, central_hpc]
+      human_role: user_consent_and_override
+      fallback: "Physical controls and conventional HMI remain available."
+      verification: [noise_accent_language, distraction, permissions, cancellation]
+    - id: AIDV-UC-014
+      title: Occupant comfort and wellbeing support
+      domain: cabin_body
+      goal: "Adapt comfort recommendations to occupancy and environment."
+      inputs: [occupancy, cabin_temperature, air_quality, user_preferences]
+      ai_capabilities: [context_classification, optimisation]
+      output: "Comfort suggestions or bounded cabin service requests."
+      authority: low_risk_convenience
+      placement: [zonal, cockpit_domain]
+      human_role: user_override
+      fallback: "Manual controls and fixed climate logic."
+      verification: [privacy, preference_accuracy, override, environmental_conditions]
+    - id: AIDV-UC-015
+      title: Accessibility and personalised interaction
+      domain: cockpit
+      goal: "Support varied communication and accessibility needs."
+      inputs: [user_request, configured_accessibility_preferences, approved_vehicle_state]
+      ai_capabilities: [speech, translation, summarisation, multimodal]
+      output: "Accessible information and bounded task assistance."
+      authority: read_only_or_low_risk_service
+      placement: [cockpit_domain, central_hpc]
+      human_role: user_controls_preferences
+      fallback: "Accessible conventional HMI and manual controls."
+      verification: [accessibility_review, language_quality, privacy, task_completion]
+    - id: AIDV-UC-016
+      title: Driver attention and takeover support
+      domain: human_factors
+      goal: "Monitor the defined driver-state indicators and support validated mode transitions."
+      inputs: [driver_monitoring, vehicle_mode, alerts, road_context]
+      ai_capabilities: [vision, time_series, state_classification]
+      output: "Driver-state estimate and interface event."
+      authority: safety_related_hmi_support
+      placement: [cockpit_domain, adas_compute]
+      human_role: driver_attention_required_per_automation_design
+      fallback: "Validated driver-monitoring and transition-demand design."
+      verification: [human_factors, lighting, occlusion, false_alerts, takeover]
+    - id: AIDV-UC-017
+      title: Context-aware cybersecurity anomaly detection
+      domain: cybersecurity
+      goal: "Identify unusual activity and prioritise security investigation."
+      inputs: [network_events, diagnostic_access, software_inventory, authentication_events]
+      ai_capabilities: [anomaly_detection, classification]
+      output: "Risk-scored event and investigation evidence."
+      authority: security_advisory
+      placement: [gateway, central_hpc, backend]
+      human_role: authorised_security_operator_approves_response
+      fallback: "Deterministic security controls and incident procedures."
+      verification: [false_positive_burden, attack_simulation, evasion, audit]
+    - id: AIDV-UC-018
+      title: Software and model update risk assessment
+      domain: lifecycle
+      goal: "Check package compatibility and flag deployment risks before an update."
+      inputs: [vehicle_variant, software_baseline, model_manifest, runtime_profile, release_policy]
+      ai_capabilities: [rule_engine, compatibility_analysis, anomaly_detection]
+      output: "Compatibility report and release gate recommendation."
+      authority: advisory_to_release_process
+      placement: [backend, engineering_tool]
+      human_role: release_authority_approves
+      fallback: "Existing signed release and compatibility checks."
+      verification: [negative_compatibility, signature, rollback, audit]
+    - id: AIDV-UC-019
+      title: Fleet-level predictive maintenance
+      domain: fleet
+      goal: "Find emerging patterns across vehicles to improve service planning."
+      inputs: [consented_vehicle_telemetry, service_events, variant_metadata]
+      ai_capabilities: [time_series, aggregation, anomaly_detection]
+      output: "Fleet trend and maintenance planning insight."
+      authority: advisory
+      placement: [backend]
+      human_role: fleet_manager_validates
+      fallback: "Existing maintenance scheduling and privacy policy."
+      verification: [data_governance, fleet_bias, false_alerts, security]
+    - id: AIDV-UC-020
+      title: V2X and infrastructure context assistant
+      domain: connected_mobility
+      goal: "Use authenticated external information to improve situational context."
+      inputs: [authenticated_v2x_messages, road_events, map_context, vehicle_state]
+      ai_capabilities: [fusion, plausibility_check, risk_prediction]
+      output: "Context hypothesis or driver advisory."
+      authority: advisory_unless_validated_vehicle_function
+      placement: [gateway, central_hpc]
+      human_role: driver_informed
+      fallback: "Ignore untrusted external message and retain onboard sensing."
+      verification: [message_authentication, spoofing, latency, stale_data]
+    - id: AIDV-UC-021
+      title: Vehicle digital-state consistency monitor
+      domain: vehicle_context
+      goal: "Detect inconsistency between signals, state estimates and service-reported state."
+      inputs: [vehicle_signals, context_graph, ecu_status, service_events]
+      ai_capabilities: [constraint_checking, anomaly_detection]
+      output: "Data-quality event and confidence degradation."
+      authority: read_only_monitoring
+      placement: [zonal, central_hpc]
+      human_role: operator_or_service_informed
+      fallback: "Mark state unknown and avoid dependent automated recommendation."
+      verification: [fault_injection, consistency_matrix, timing]
+    - id: AIDV-UC-022
+      title: Emergency assistance information support
+      domain: safety_services
+      goal: "Present approved vehicle status and support an authorised emergency workflow."
+      inputs: [crash_event, occupant_request, approved_vehicle_status, location_consent]
+      ai_capabilities: [event_classification, summarisation, language]
+      output: "Verified summary and user-controlled assistance request."
+      authority: sensitive_service
+      placement: [vehicle_hpc, backend_optional]
+      human_role: consent_or_emergency_policy
+      fallback: "Use homologated emergency call path and conventional indicators."
+      verification: [false_trigger, connectivity_loss, privacy, emergency_workflow]
+    - id: AIDV-UC-023
+      title: Vehicle usage and condition digital twin
+      domain: fleet
+      goal: "Maintain an evidence-backed estimate of vehicle condition and usage."
+      inputs: [vehicle_signals, service_records, odometer, software_baseline, consented_events]
+      ai_capabilities: [state_estimation, time_series, data_fusion]
+      output: "Versioned condition state with data freshness."
+      authority: advisory
+      placement: [central_hpc, backend]
+      human_role: fleet_and_service_review
+      fallback: "Do not infer unknown state; use last valid state with age clearly marked."
+      verification: [data_lineage, consistency, privacy, drift]
+    - id: AIDV-UC-024
+      title: Cross-domain vehicle task orchestration
+      domain: vehicle_services
+      goal: "Coordinate approved services for a multi-step user or vehicle goal."
+      inputs: [user_goal, vehicle_context, capability_registry, current_requests]
+      ai_capabilities: [intent_understanding, task_planning, optimisation]
+      output: "Task graph of typed capability requests."
+      authority: bounded_service_orchestration
+      placement: [central_hpc]
+      human_role: confirm_sensitive_actions_and_override
+      fallback: "Cancel pending steps and report partial completion."
+      verification: [permission_matrix, partial_failure, concurrency, audit]

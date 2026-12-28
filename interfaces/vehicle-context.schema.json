@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pratik082.github.io/AIDV_AI-Defined-Vehicle/schemas/vehicle-context.schema.json",
+  "title": "AIDV Vehicle Context Snapshot",
+  "description": "Versioned context envelope for AIDV services. Values remain source-bound and time-qualified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["context_id", "vehicle_id_ref", "schema_version", "captured_at", "vehicle_mode", "signals"],
+  "properties": {
+    "context_id": {"type": "string"},
+    "vehicle_id_ref": {"type": "string", "description": "Pseudonymous or access-controlled vehicle reference."},
+    "schema_version": {"type": "string"},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "vehicle_mode": {"type": "string"},
+    "odometer_km": {"type": "number", "minimum": 0},
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["signal_id", "value", "unit", "timestamp", "validity", "source_id"],
+        "properties": {
+          "signal_id": {"type": "string"},
+          "value": {},
+          "unit": {"type": "string"},
+          "coordinate_frame": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "validity": {"enum": ["valid", "degraded", "unknown", "invalid"]},
+          "source_id": {"type": "string"},
+          "calibration_version": {"type": "string"},
+          "quality_flags": {"type": "array", "items": {"type": "string"}},
+          "privacy_class": {"enum": ["public", "vehicle_internal", "personal", "sensitive"]}
+        }
+      }
+    }
+  }
+}

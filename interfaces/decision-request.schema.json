@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pratik082.github.io/AIDV_AI-Defined-Vehicle/schemas/decision-request.schema.json",
+  "title": "AIDV Decision Request",
+  "description": "Bounded proposal from an AI capability to a separately governed vehicle service. This schema does not authorise actuator control.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "caller", "capability_id", "operation", "action_class", "created_at", "expires_at", "input_refs", "payload"],
+  "properties": {
+    "request_id": {"type": "string", "minLength": 1},
+    "caller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal_id", "component_id", "component_version"],
+      "properties": {
+        "principal_id": {"type": "string"},
+        "component_id": {"type": "string"},
+        "component_version": {"type": "string"},
+        "model_digest": {"type": "string"}
+      }
+    },
+    "capability_id": {"type": "string"},
+    "operation": {"type": "string"},
+    "action_class": {
+      "enum": ["read_only", "advisory", "low_risk_convenience", "sensitive_service", "vehicle_mode_request", "safety_related"]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "deadline_ms": {"type": "integer", "minimum": 1},
+    "input_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "schema_id", "timestamp", "validity"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "schema_id": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "validity": {"enum": ["valid", "degraded", "unknown", "invalid"]},
+          "age_ms": {"type": "integer", "minimum": 0},
+          "content_digest": {"type": "string"}
+        }
+      }
+    },
+    "payload": {"type": "object"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "uncertainty_ref": {"type": "string"},
+    "preconditions": {"type": "array", "items": {"type": "string"}},
+    "user_authorisation_ref": {"type": "string"},
+    "correlation_id": {"type": "string"}
+  }
+}
