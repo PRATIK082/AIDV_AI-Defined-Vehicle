@@ -286,3 +286,16 @@ The following public sources informed the initial architecture framing. Always c
 
 **AIDV — AI-Defined Vehicle**  
 *Vehicle intelligence. Connected models. Trusted physical action.*
+
+
+## AI-assisted engineering team
+
+This repository includes a governed AI engineering operating system covering role-based agent delegation, requirements, architecture, implementation, verification, risk review and release preparation.
+
+- [Agent instructions](AGENTS.md)
+- [OpenCode configuration](opencode.jsonc)
+- [AI engineering team and delivery system](docs/engineering/AI-ENGINEERING-TEAM.md)
+- [Agent roster](.opencode/agents/README.md)
+- [Reusable skills catalogue](.agents/skills/README.md)
+
+Agent profiles are local workflow definitions, not autonomous GitHub workers. Human review and release approval remain mandatory.
