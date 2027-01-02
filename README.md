@@ -299,3 +299,12 @@ This repository includes a governed AI engineering operating system covering rol
 - [Reusable skills catalogue](.agents/skills/README.md)
 
 Agent profiles are local workflow definitions, not autonomous GitHub workers. Human review and release approval remain mandatory.
+
+
+## Vehicle variants, AI compute and semiconductor compatibility
+
+AIDV supports multiple vehicle profiles and variants with explicit AI workload placement. Start with the [vehicle/AI deployment matrix](docs/vehicle-variant-ai-deployment-matrix.md), [AI semiconductor/runtime compatibility guide](docs/ai-semiconductor-runtime-compatibility.md), [variant data model](docs/vehicle-variant-ai-data-model.md), and machine-readable [AI semiconductor catalogue](data/ai-semiconductor-catalog.json).
+
+The intended cascading selectors are vehicle → model year → variant → architecture profile → compute node → semiconductor/board → OS/BSP → accelerator/runtime → model → AI application → action authority. Exact target compatibility and deployment evidence are required.
+
+AI-generated outputs remain requests or recommendations; an independent vehicle-side gateway and deterministic controller retain authority over physical actuation.

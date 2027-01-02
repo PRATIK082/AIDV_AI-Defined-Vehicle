@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pratik082.github.io/AIDV/schemas/ai-vehicle-variant.schema.json",
+  "title": "AIDV Vehicle Variant AI Deployment",
+  "type": "object",
+  "required": ["vehicle_id", "variant_id", "architecture_profile_id", "deployment_profile_id", "status"],
+  "properties": {
+    "vehicle_id": {"type": "string"},
+    "variant_id": {"type": "string"},
+    "model_year": {"type": "integer"},
+    "market": {"type": "string"},
+    "powertrain": {"enum": ["ICE", "HEV", "PHEV", "BEV", "FCEV", "OTHER"]},
+    "architecture_profile_id": {"type": "string"},
+    "compute_node_ids": {"type": "array", "items": {"type": "string"}},
+    "deployment_profile_id": {"type": "string"},
+    "model_deployments": {"type": "array", "items": {"$ref": "#/$defs/modelDeployment"}},
+    "status": {"enum": ["CONCEPT", "CANDIDATE", "EVALUATED", "VERIFIED", "APPROVED", "DEPRECATED"]}
+  },
+  "$defs": {
+    "modelDeployment": {
+      "type": "object",
+      "required": ["model_id", "model_version", "target_compute_node_id", "runtime", "action_authority"],
+      "properties": {
+        "model_id": {"type": "string"},
+        "model_version": {"type": "string"},
+        "target_compute_node_id": {"type": "string"},
+        "runtime": {"type": "string"},
+        "accelerator": {"type": "string"},
+        "input_contract_id": {"type": "string"},
+        "output_contract_id": {"type": "string"},
+        "latency_budget_ms": {"type": "number"},
+        "memory_budget_mb": {"type": "number"},
+        "action_authority": {"enum": ["OBSERVE_ONLY", "RECOMMEND_ONLY", "REQUEST_VIA_GATEWAY", "PROHIBITED"]},
+        "fallback_profile_id": {"type": "string"},
+        "compatibility_status": {"enum": ["VERIFIED", "VENDOR_DOCUMENTED", "PARTNER_DEPENDENT", "CANDIDATE", "UNKNOWN", "NOT_SUPPORTED"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

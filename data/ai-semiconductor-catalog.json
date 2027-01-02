@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "catalogue_kind": "AI_compute_discovery_candidates_not universal software support",
+  "last_reviewed": "2027-01-02",
+  "vendors": [
+    {"id":"nxp","name":"NXP Semiconductors","devices":[
+      {"id":"nxp-s32n7","family":"S32N7","examples":["S32N79"],"ai_compute":["eIQ Neutron NPU","CAR-V accelerator"],"roles":["central_vehicle_intelligence","cross_domain_edge_ai"],"software":["eIQ Auto subject to device/SDK support","vendor BSP and partner OS stacks"],"status":"PREPRODUCTION_OR_PROGRAM_DEPENDENT","notes":"Confirm production status, exact SDK access and supported model/runtime path."},
+      {"id":"nxp-s32g","family":"S32G","examples":["S32G2","S32G3"],"ai_compute":["heterogeneous CPU/DSP/ML acceleration varies by derivative"],"roles":["gateway_analytics","vehicle_data_orchestration"],"software":["eIQ Auto for supported devices","Linux/RTOS/vendor SDK"],"status":"DEVICE_SPECIFIC","notes":"Not equivalent to a high-TOPS ADAS accelerator."},
+      {"id":"nxp-s32z-e","family":"S32Z/S32E","examples":["S32Z2","S32E2"],"ai_compute":["DSP/ML acceleration varies by family"],"roles":["real_time_control_assist","signal_processing"],"software":["eIQ Auto for supported devices","GreenVIP/RTOS"],"status":"DEVICE_SPECIFIC","notes":"Treat real-time control and ML workloads separately; validate deterministic execution."}
+    ]},
+    {"id":"renesas","name":"Renesas","devices":[
+      {"id":"renesas-rcar-v4h","family":"R-Car V4H","examples":["R-Car V4H"],"ai_compute":["deep-learning engine","computer-vision IP"],"roles":["adas_perception","sensor_fusion","driver_monitoring"],"software":["Renesas software platform","Linux and partner stacks subject to BSP"],"status":"VENDOR_DOCUMENTED_DEVICE","notes":"Vendor lists up to 34 TOPS deep-learning performance; confirm model compiler/runtime and board release."},
+      {"id":"renesas-rcar","family":"R-Car","examples":["Other R-Car generations/derivatives"],"ai_compute":["variant-dependent"],"roles":["adas","cockpit","central_compute"],"software":["SoC-generation-specific SDK/BSP"],"status":"DEVICE_SPECIFIC","notes":"Do not transfer V4H capabilities to other R-Car devices."}
+    ]},
+    {"id":"nvidia","name":"NVIDIA","devices":[
+      {"id":"nvidia-drive-orin","family":"DRIVE AGX Orin","examples":["DRIVE AGX Orin developer/vehicle platforms"],"ai_compute":["GPU","DLA"],"roles":["perception","prediction","planning_research","multimodal_inference"],"software":["DRIVE OS","CUDA","TensorRT"],"status":"PLATFORM_AND_RELEASE_SPECIFIC","notes":"Developer kit is not equivalent to production vehicle approval."},
+      {"id":"nvidia-drive-thor","family":"DRIVE AGX Thor","examples":["DRIVE AGX Thor"],"ai_compute":["GPU and automotive AI compute"],"roles":["centralized_ai","multi_model_inference","autonomous_driving"],"software":["NVIDIA DRIVE software stack"],"status":"PLATFORM_AND_RELEASE_SPECIFIC","notes":"Confirm exact SKU, DRIVE OS release, sensor I/O and production programme support."}
+    ]},
+    {"id":"qualcomm","name":"Qualcomm Technologies","devices":[
+      {"id":"qualcomm-snapdragon-ride","family":"Snapdragon Ride","examples":["Exact Ride ADAS SoC SKU required"],"ai_compute":["heterogeneous CPU/GPU/AI accelerator"],"roles":["adas_perception","driver_assistance","automated_driving"],"software":["Snapdragon Ride SDK","platform-specific AI SDK and BSP"],"status":"SKU_AND_PARTNER_SPECIFIC","notes":"Do not infer OS, accelerator or model support from family name alone."}
+    ]},
+    {"id":"texas-instruments","name":"Texas Instruments","devices":[
+      {"id":"ti-tda4vm","family":"TDA4VM / Jacinto","examples":["TDA4VM"],"ai_compute":["C7x DSP","MMA accelerator","vision processing"],"roles":["camera_perception","sensor_processing","adas"],"software":["TI Processor SDK","TIDL toolchain","Linux/RTOS"],"status":"DEVICE_AND_SDK_SPECIFIC","notes":"Validate operators, compiler, accelerator mapping, SDK version and target board."}
+    ]},
+    {"id":"infineon","name":"Infineon","devices":[
+      {"id":"infineon-aurix","family":"AURIX TC3xx/TC4x","examples":["Exact derivative required"],"ai_compute":["MCU/DSP or accelerator capabilities are derivative-specific"],"roles":["local_anomaly_detection","signal_classification","safety_monitoring_support"],"software":["AUTOSAR partner stack","vendor SDK","RTOS"],"status":"DERIVATIVE_SPECIFIC","notes":"Not a GPU/NPU substitute; validate memory, timing and supported inference library."}
+    ]},
+    {"id":"st","name":"STMicroelectronics","devices":[
+      {"id":"st-stellar","family":"Stellar","examples":["Exact Stellar derivative required"],"ai_compute":["MCU-class compute; accelerator features are derivative-specific"],"roles":["embedded_classification","signal_analytics"],"software":["AUTOSAR partner stack","RTOS","vendor tools"],"status":"DERIVATIVE_SPECIFIC","notes":"Do not assume general-purpose neural accelerator availability."}
+    ]}
+  ],
+  "selection_rules": [
+    "Match exact silicon, board, BSP, accelerator driver, compiler, model operators, runtime and SDK release.",
+    "A generic CPU-capable chip is not automatically capable of running an LLM or vision model at required latency.",
+    "Record precision, quantisation, tensor/operator coverage, RAM/flash, bandwidth, power, thermal and worst-case latency.",
+    "AI model output is advisory/request-only unless an independently validated vehicle-side gateway authorizes an action.",
+    "UNKNOWN compatibility must remain visible and must not be converted to SUPPORTED by a UI filter."
+  ]
+}
